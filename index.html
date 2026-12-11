@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Uma pergunta ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: white;
+      color: black;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .caixa {
+      padding: 20px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 35px;
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border: 2px solid black;
+      border-radius: 8px;
+      background: white;
+      color: black;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #sim {
+      position: relative;
+      z-index: 1;
+    }
+
+    #nao {
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="caixa">
+    <h1>Você gosta de mim? ❤️</h1>
+
+    <div class="botoes">
+      <button id="sim">Sim</button>
+      <button id="nao">Não</button>
+    </div>
+  </div>
+
+  <script>
+    const botaoNao = document.getElementById("nao");
+    const botaoSim = document.getElementById("sim");
+
+    function fugir() {
+      botaoNao.style.position = "fixed";
+
+      const margem = 10;
+      const maxX = Math.max(
+        margem,
+        window.innerWidth - botaoNao.offsetWidth - margem
+      );
+      const maxY = Math.max(
+        margem,
+        window.innerHeight - botaoNao.offsetHeight - margem
+      );
+
+      const x = margem + Math.random() * (maxX - margem);
+      const y = margem + Math.random() * (maxY - margem);
+
+      botaoNao.style.left = x + "px";
+      botaoNao.style.top = y + "px";
+    }
+
+    botaoNao.addEventListener("mouseenter", fugir);
+
+    botaoNao.addEventListener("touchstart", (evento) => {
+      evento.preventDefault();
+      fugir();
+    }, { passive: false });
+
+    botaoSim.addEventListener("click", () => {
+  document.querySelector("h1").textContent =
+    "Eu também! ❤️🥰";
+  document.querySelector(".botoes").style.display = "none";
+});
+
+</script>
+</body>
+</html>
